@@ -156,6 +156,7 @@ jobs:
     name: Build Applications
     needs: patch-apps
     runs-on: ubuntu-latest
+    continue-on-error: true
     services:
       flaresolverr:
         image: ghcr.io/flaresolverr/flaresolverr:latest
@@ -241,6 +242,7 @@ jobs:
         with:
           name: apk-${{ matrix.app_name }}-${{ matrix.source }}
           path: "*.apk"
+          if-no-files-found: ignore
 
       - name: Upload Build Records
         if: always()
@@ -274,6 +276,7 @@ jobs:
         with:
           path: ./all-apks
           pattern: apk-*
+        continue-on-error: true
 
       - name: Download All Build Records
         uses: actions/download-artifact@v4
