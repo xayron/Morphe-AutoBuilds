@@ -15,9 +15,9 @@ on:
         description: "Release destination"
         type: choice
         options:
-          - github
           - gitlab
-        default: github
+          - github
+        default: gitlab
   schedule:
     - cron: '0 6 * * *'  # Daily at 6 AM UTC
 
@@ -78,7 +78,7 @@ jobs:
       - name: Determine Release Platform
         id: set-platform
         run: |
-          PLATFORM="${{ inputs.release_platform || 'github' }}"
+          PLATFORM="${{ inputs.release_platform || vars.RELEASE_PLATFORM || 'gitlab' }}"
           echo "platform=$PLATFORM" >> "$GITHUB_OUTPUT"
           echo "Release platform: $PLATFORM"
 
@@ -347,7 +347,7 @@ jobs:
         id: platform
         if: steps.check-apks.outputs.skip_release == 'false'
         run: |
-          PLATFORM="${{ needs.check-updates.outputs.release_platform || 'github' }}"
+          PLATFORM="${{ needs.check-updates.outputs.release_platform || vars.RELEASE_PLATFORM || 'gitlab' }}"
           echo "platform=$PLATFORM" >> "$GITHUB_OUTPUT"
           echo "Release platform: $PLATFORM"
 
