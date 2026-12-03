@@ -26,7 +26,7 @@
     },
     {
       "app_name": "google-news",
-      "source": "Hoo"
+      "source": "waylo"
     },
     {
       "app_name": "messenger",
@@ -34,11 +34,11 @@
     },
     {
       "app_name": "prime-video",
-      "source": "Hoo"
+      "source": "semicoloncolonel"
     },
     {
       "app_name": "proton-vpn",
-      "source": "Hoo"
+      "source": "hxreborn"
     },
     {
       "app_name": "splitwise",
@@ -49,12 +49,8 @@
       "source": "rushiranpise-dev"
     },
     {
-      "app_name": "x",
-      "source": "piko"
-    },
-    {
       "app_name": "x-new",
-      "source": "piko-newx"
+      "source": "piko-dev"
     },
     {
       "app_name": "gboard",
